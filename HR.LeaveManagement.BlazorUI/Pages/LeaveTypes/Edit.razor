@@ -1,0 +1,19 @@
+@page "/leavetypes/edit/{id:int}"
+@attribute [Authorize(Roles = "Administrator")]
+
+<PageTitle>Редактирование типа отпуска</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Small">
+    <MudText Typo="Typo.h4" Class="mb-4">Редактирование типа отпуска</MudText>
+
+    @if (!string.IsNullOrEmpty(Message))
+    {
+        <MudAlert Severity="Severity.Error" Class="mb-4" Dense="true">@Message</MudAlert>
+    }
+
+    <MudCard Elevation="2" Class="rounded-lg">
+        <MudCardContent Class="pa-6">
+            <FormComponent ButtonText="Обновить" LeaveType="leaveType" OnValidSubmit="@EditLeaveType" />
+        </MudCardContent>
+    </MudCard>
+</MudContainer>

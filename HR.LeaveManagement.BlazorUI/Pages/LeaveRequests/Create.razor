@@ -1,0 +1,47 @@
+@page "/leaverequests/create/"
+
+<PageTitle>Заявка на отпуск</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Small">
+    <MudText Typo="Typo.h4" Class="mb-4">Заявка на отпуск</MudText>
+
+    <MudCard Elevation="2" Class="rounded-lg">
+        <MudCardContent Class="pa-6">
+            <EditForm Model="@LeaveRequest" OnValidSubmit="HandleValidSubmit">
+                <DataAnnotationsValidator />
+
+                <MudGrid Spacing="3">
+                    <MudItem xs="12" sm="6">
+                        <MudDatePicker Label="Дата начала" @bind-Date="LeaveRequest.StartDate"
+                                       For="@(() => LeaveRequest.StartDate)" Variant="Variant.Outlined" />
+                    </MudItem>
+                    <MudItem xs="12" sm="6">
+                        <MudDatePicker Label="Дата окончания" @bind-Date="LeaveRequest.EndDate"
+                                       For="@(() => LeaveRequest.EndDate)" Variant="Variant.Outlined" />
+                    </MudItem>
+                    <MudItem xs="12">
+                        <MudSelect T="int" @bind-Value="LeaveRequest.LeaveTypeId" For="@(() => LeaveRequest.LeaveTypeId)"
+                                   Label="Тип отпуска" Variant="Variant.Outlined">
+                            @foreach (var leaveType in leaveTypeVMs)
+                            {
+                                <MudSelectItem T="int" Value="@leaveType.Id">@leaveType.Name</MudSelectItem>
+                            }
+                        </MudSelect>
+                    </MudItem>
+                    <MudItem xs="12">
+                        <MudTextField @bind-Value="LeaveRequest.RequestComments" For="@(() => LeaveRequest.RequestComments)"
+                                      Label="Комментарий" Variant="Variant.Outlined" Lines="3" MaxLength="300" />
+                    </MudItem>
+                </MudGrid>
+
+                <div class="d-flex ga-3 mt-6">
+                    <BackToList Target="leaverequests/" Text="Назад" />
+                    <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary"
+                               StartIcon="@Icons.Material.Filled.Send">
+                        Отправить заявку
+                    </MudButton>
+                </div>
+            </EditForm>
+        </MudCardContent>
+    </MudCard>
+</MudContainer>

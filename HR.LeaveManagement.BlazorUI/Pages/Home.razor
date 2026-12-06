@@ -1,0 +1,38 @@
+@page "/"
+
+<PageTitle>Home</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Medium" Class="mt-8">
+    <MudPaper Class="pa-10 rounded-lg" Elevation="3">
+        <div class="d-flex flex-column align-center text-center">
+            <MudIcon Icon="@Icons.Material.Filled.BeachAccess" Color="Color.Primary"
+                     Style="font-size:4rem;" Class="mb-4" />
+            <MudText Typo="Typo.h3" GutterBottom="true">HR Leave Management</MudText>
+            <MudText Typo="Typo.subtitle1" Class="mud-text-secondary mb-8">
+                Управляйте типами отпусков, заявками и их согласованием в одном месте.
+            </MudText>
+
+            <AuthorizeView>
+                <Authorized>
+                    <MudText Typo="Typo.body1" Class="mb-4">С возвращением, @context.User?.Identity?.Name!</MudText>
+                    <MudButton Variant="Variant.Filled" Color="Color.Error"
+                               StartIcon="@Icons.Material.Filled.Logout" OnClick="Logout">
+                        Выйти
+                    </MudButton>
+                </Authorized>
+                <NotAuthorized>
+                    <div class="d-flex ga-4 flex-wrap justify-center">
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary"
+                                   StartIcon="@Icons.Material.Filled.Login" OnClick="GoToLogin">
+                            Войти
+                        </MudButton>
+                        <MudButton Variant="Variant.Outlined" Color="Color.Primary"
+                                   StartIcon="@Icons.Material.Filled.PersonAdd" OnClick="GoToRegister">
+                            Регистрация
+                        </MudButton>
+                    </div>
+                </NotAuthorized>
+            </AuthorizeView>
+        </div>
+    </MudPaper>
+</MudContainer>

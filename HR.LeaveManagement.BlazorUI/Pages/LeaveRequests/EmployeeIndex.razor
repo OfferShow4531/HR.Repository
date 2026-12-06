@@ -1,0 +1,64 @@
+@page "/leaverequests/employeeIndex"
+
+<PageTitle>Мои заявки</PageTitle>
+
+<div class="d-flex justify-space-between align-center mb-4 flex-wrap ga-2">
+    <MudText Typo="Typo.h4">Мои заявки на отпуск</MudText>
+    <MudButton Href="/leaverequests/create" Variant="Variant.Filled" Color="Color.Primary"
+               StartIcon="@Icons.Material.Filled.Add">
+        Новая заявка
+    </MudButton>
+</div>
+
+@if (!string.IsNullOrEmpty(Message))
+{
+    <MudAlert Severity="Severity.Error" Class="mb-4" Dense="true">@Message</MudAlert>
+}
+
+<MudTable Items="Model.LeaveRequests" Hover="true" Striped="true" Elevation="2"
+          Class="rounded-lg" Breakpoint="Breakpoint.Sm">
+    <HeaderContent>
+        <MudTh>Сотрудник</MudTh>
+        <MudTh>Начало</MudTh>
+        <MudTh>Конец</MudTh>
+        <MudTh>Тип</MudTh>
+        <MudTh>Дата заявки</MudTh>
+        <MudTh>Статус</MudTh>
+        <MudTh Style="text-align:right">Действия</MudTh>
+    </HeaderContent>
+    <RowTemplate>
+        <MudTd DataLabel="Сотрудник">@context.Employee.FirstName @context.Employee.LastName</MudTd>
+        <MudTd DataLabel="Начало">@context.StartDate?.ToString("yyyy-MM-dd")</MudTd>
+        <MudTd DataLabel="Конец">@context.EndDate?.ToString("yyyy-MM-dd")</MudTd>
+        <MudTd DataLabel="Тип">@context.LeaveType.Name</MudTd>
+        <MudTd DataLabel="Дата заявки">@context.DateRequested.ToString("yyyy-MM-dd")</MudTd>
+        <MudTd DataLabel="Статус">
+            @if (context.Cancelled)
+            {
+                <MudChip T="string" Size="Size.Small" Color="Color.Default" Variant="Variant.Filled">Отменена</MudChip>
+            }
+            else if (context.Approved == true)
+            {
+                <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Filled">Одобрена</MudChip>
+            }
+            else if (context.Approved == false)
+            {
+                <MudChip T="string" Size="Size.Small" Color="Color.Error" Variant="Variant.Filled">Отклонена</MudChip>
+            }
+            else
+            {
+                <MudChip T="string" Size="Size.Small" Color="Color.Warning" Variant="Variant.Filled">Ожидает</MudChip>
+            }
+        </MudTd>
+        <MudTd DataLabel="Действия" Style="text-align:right">
+            @if (!context.Cancelled)
+            {
+                <MudButton Variant="Variant.Outlined" Color="Color.Error" Size="Size.Small"
+                           StartIcon="@Icons.Material.Filled.Cancel"
+                           OnClick="@(() => CancelRequestAsync(context.Id))">
+                    Отменить
+                </MudButton>
+            }
+        </MudTd>
+    </RowTemplate>
+</MudTable>

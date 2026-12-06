@@ -1,0 +1,27 @@
+<EditForm Model="@LeaveType" OnValidSubmit="@OnValidSubmit">
+    <DataAnnotationsValidator />
+
+    <MudGrid Spacing="3">
+        <MudItem xs="12">
+            <MudTextField @bind-Value="LeaveType.Name" For="@(() => LeaveType.Name)"
+                          Label="Название" Variant="Variant.Outlined" Disabled="Disabled"
+                          Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Label" />
+        </MudItem>
+        <MudItem xs="12">
+            <MudNumericField @bind-Value="LeaveType.DefaultDays" For="@(() => LeaveType.DefaultDays)"
+                             Label="Дней по умолчанию" Variant="Variant.Outlined" Disabled="Disabled" Min="0"
+                             Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.DateRange" />
+        </MudItem>
+    </MudGrid>
+
+    <div class="d-flex ga-3 mt-6">
+        <BackToList Target="leavetypes" Text="Назад к списку" />
+        @if (!Disabled)
+        {
+            <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary"
+                       StartIcon="@Icons.Material.Filled.Save">
+                @ButtonText
+            </MudButton>
+        }
+    </div>
+</EditForm>

@@ -1,0 +1,48 @@
+@using Microsoft.AspNetCore.Components.Authorization
+
+<MudNavMenu Class="pa-2">
+    <AuthorizeView>
+        <Authorized>
+            <MudPaper Elevation="0" Class="d-flex align-center pa-3 mb-2" Style="background:transparent;">
+                <MudAvatar Color="Color.Primary" Size="Size.Medium" Class="mr-3">
+                    @GetInitials(context.User?.Identity?.Name)
+                </MudAvatar>
+                <div>
+                    <MudText Typo="Typo.body1">@context.User?.Identity?.Name</MudText>
+                    <MudText Typo="Typo.caption" Class="mud-text-secondary">В сети</MudText>
+                </div>
+            </MudPaper>
+            <MudDivider Class="mb-2" />
+
+            <MudNavLink Href="" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Home">Home</MudNavLink>
+            <MudNavLink Href="leavetypes/" Icon="@Icons.Material.Filled.Category">Leave Types</MudNavLink>
+
+            <AuthorizeView Roles="Administrator" Context="adminContext">
+                <MudNavLink Href="leaverequests/" Icon="@Icons.Material.Filled.FactCheck">Leave Requests</MudNavLink>
+            </AuthorizeView>
+
+            <AuthorizeView Roles="Employee" Context="employeeContext">
+                <MudNavLink Href="leaverequests/employeeindex" Icon="@Icons.Material.Filled.EventNote">My Requests</MudNavLink>
+            </AuthorizeView>
+
+            <MudDivider Class="my-2" />
+            <MudNavLink Href="logout/" Icon="@Icons.Material.Filled.Logout">Log Out</MudNavLink>
+        </Authorized>
+        <NotAuthorized>
+            <MudNavLink Href="" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Home">Home</MudNavLink>
+            <MudDivider Class="my-2" />
+            <MudNavLink Href="register/" Icon="@Icons.Material.Filled.PersonAdd">Register</MudNavLink>
+            <MudNavLink Href="login/" Icon="@Icons.Material.Filled.Login">Login</MudNavLink>
+        </NotAuthorized>
+    </AuthorizeView>
+</MudNavMenu>
+
+@code {
+    private string GetInitials(string? name)
+    {
+        if (string.IsNullOrWhiteSpace(name)) return "?";
+        var parts = name.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (parts.Length >= 2) return $"{char.ToUpper(parts[0][0])}{char.ToUpper(parts[1][0])}";
+        return char.ToUpper(name.Trim()[0]).ToString();
+    }
+}

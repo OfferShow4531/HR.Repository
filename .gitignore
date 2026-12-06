@@ -1,0 +1,104 @@
+## ==========================================================================
+##  .gitignore для .NET (ASP.NET Core API + Blazor WebAssembly) / Visual Studio
+## ==========================================================================
+
+# Результаты сборки
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Dd]ebug/
+[Rr]elease/
+[Dd]ebugPublic/
+[Rr]eleases/
+x64/
+x86/
+build/
+bld/
+msbuild.log
+msbuild.err
+msbuild.wrn
+
+# Visual Studio / Rider / VS Code
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.DotSettings.user
+
+# Кэши и временные файлы MSBuild / Roslyn
+project.lock.json
+project.fragment.lock.json
+artifacts/
+*.tlog
+*.cache
+*.VC.db
+*.VC.VC.opendb
+*.ilk
+*.meta
+*.obj
+*.iobj
+*.ipdb
+*.pch
+*.pdb
+*.pgc
+*.pgd
+*.rsp
+*.sbr
+*.tlb
+*.tli
+*.tlh
+*.tmp
+*.tmp_proj
+*_wpftmp.csproj
+*.log
+*.vspscc
+*.vssscc
+
+# Пакеты NuGet
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+
+# Blazor WebAssembly / статика сборки
+wwwroot/dist/
+wwwroot/_framework/
+compressed/
+
+# Тесты и покрытие
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+coverage*.json
+coverage*.xml
+coverage*.info
+*.coverage
+*.coveragexml
+TestResults/
+
+# Логи приложения (Serilog и пр.)
+logs/
+*.log
+
+# ОС-специфичные файлы
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------------------
+# Конфиги с секретами — НЕ коммитить (ключ JWT, строки подключения, API-ключи).
+# appsettings игнорируются целиком; для шаблона оставьте appsettings.Example.json
+# ---------------------------------------------------------------------------
+appsettings.json
+appsettings.*.json
+!appsettings.Example.json
+secrets.json
+*.secrets.json
+.env
+.env.*

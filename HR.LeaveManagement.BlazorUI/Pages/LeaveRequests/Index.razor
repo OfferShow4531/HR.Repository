@@ -1,0 +1,116 @@
+@page "/leaverequests/"
+
+<PageTitle>Заявки на отпуск</PageTitle>
+
+<div class="d-flex justify-space-between align-center mb-4 flex-wrap ga-2">
+    <MudText Typo="Typo.h4">Заявки на отпуск</MudText>
+    <MudButton Href="/leaverequests/create" Variant="Variant.Filled" Color="Color.Primary"
+               StartIcon="@Icons.Material.Filled.Add">
+        Новая заявка
+    </MudButton>
+</div>
+
+<MudGrid Class="mb-6">
+    <MudItem xs="12" sm="6" md="3">
+        <MudCard Elevation="2" Class="rounded-lg" Style="background:linear-gradient(135deg,#4dabf7,#228be6);color:#fff;">
+            <MudCardContent>
+                <div class="d-flex align-center justify-space-between">
+                    <div>
+                        <MudText Typo="Typo.subtitle2">Всего заявок</MudText>
+                        <MudText Typo="Typo.h4">@Model.TotalRequests</MudText>
+                    </div>
+                    <MudIcon Icon="@Icons.Material.Filled.ListAlt" Size="Size.Large" />
+                </div>
+            </MudCardContent>
+        </MudCard>
+    </MudItem>
+    <MudItem xs="12" sm="6" md="3">
+        <MudCard Elevation="2" Class="rounded-lg" Style="background:linear-gradient(135deg,#ffd43b,#f08c00);color:#fff;">
+            <MudCardContent>
+                <div class="d-flex align-center justify-space-between">
+                    <div>
+                        <MudText Typo="Typo.subtitle2">Ожидают</MudText>
+                        <MudText Typo="Typo.h4">@Model.PendingRequests</MudText>
+                    </div>
+                    <MudIcon Icon="@Icons.Material.Filled.HourglassEmpty" Size="Size.Large" />
+                </div>
+            </MudCardContent>
+        </MudCard>
+    </MudItem>
+    <MudItem xs="12" sm="6" md="3">
+        <MudCard Elevation="2" Class="rounded-lg" Style="background:linear-gradient(135deg,#69db7c,#2f9e44);color:#fff;">
+            <MudCardContent>
+                <div class="d-flex align-center justify-space-between">
+                    <div>
+                        <MudText Typo="Typo.subtitle2">Одобрено</MudText>
+                        <MudText Typo="Typo.h4">@Model.ApprovedRequests</MudText>
+                    </div>
+                    <MudIcon Icon="@Icons.Material.Filled.CheckCircle" Size="Size.Large" />
+                </div>
+            </MudCardContent>
+        </MudCard>
+    </MudItem>
+    <MudItem xs="12" sm="6" md="3">
+        <MudCard Elevation="2" Class="rounded-lg" Style="background:linear-gradient(135deg,#ff8787,#e03131);color:#fff;">
+            <MudCardContent>
+                <div class="d-flex align-center justify-space-between">
+                    <div>
+                        <MudText Typo="Typo.subtitle2">Отклонено</MudText>
+                        <MudText Typo="Typo.h4">@Model.RejectedRequests</MudText>
+                    </div>
+                    <MudIcon Icon="@Icons.Material.Filled.Cancel" Size="Size.Large" />
+                </div>
+            </MudCardContent>
+        </MudCard>
+    </MudItem>
+</MudGrid>
+
+<MudText Typo="Typo.h5" Class="mb-3">Журнал заявок</MudText>
+
+<MudTable Items="Model.LeaveRequests" Hover="true" Striped="true" Elevation="2"
+          Class="rounded-lg" Breakpoint="Breakpoint.Sm">
+    <HeaderContent>
+        <MudTh>Сотрудник</MudTh>
+        <MudTh>Начало</MudTh>
+        <MudTh>Конец</MudTh>
+        <MudTh>Тип</MudTh>
+        <MudTh>Дата заявки</MudTh>
+        <MudTh>Статус</MudTh>
+        <MudTh Style="text-align:right">Действия</MudTh>
+    </HeaderContent>
+    <RowTemplate>
+        <MudTd DataLabel="Сотрудник">@context.Employee.FirstName @context.Employee.LastName</MudTd>
+        <MudTd DataLabel="Начало">@context.StartDate?.ToString("yyyy-MM-dd")</MudTd>
+        <MudTd DataLabel="Конец">@context.EndDate?.ToString("yyyy-MM-dd")</MudTd>
+        <MudTd DataLabel="Тип">@context.LeaveType.Name</MudTd>
+        <MudTd DataLabel="Дата заявки">@context.DateRequested.ToString("yyyy-MM-dd")</MudTd>
+        <MudTd DataLabel="Статус">
+            @if (context.Cancelled)
+            {
+                <MudChip T="string" Size="Size.Small" Color="Color.Default" Variant="Variant.Filled">Отменена</MudChip>
+            }
+            else if (context.Approved == true)
+            {
+                <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Filled">Одобрена</MudChip>
+            }
+            else if (context.Approved == false)
+            {
+                <MudChip T="string" Size="Size.Small" Color="Color.Error" Variant="Variant.Filled">Отклонена</MudChip>
+            }
+            else
+            {
+                <MudChip T="string" Size="Size.Small" Color="Color.Warning" Variant="Variant.Filled">Ожидает</MudChip>
+            }
+        </MudTd>
+        <MudTd DataLabel="Действия" Style="text-align:right">
+            @if (!context.Cancelled)
+            {
+                <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Small"
+                           StartIcon="@Icons.Material.Filled.RateReview"
+                           OnClick="@(() => GoToDetails(context.Id))">
+                    Review
+                </MudButton>
+            }
+        </MudTd>
+    </RowTemplate>
+</MudTable>

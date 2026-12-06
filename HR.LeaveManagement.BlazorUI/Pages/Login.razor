@@ -1,0 +1,52 @@
+@page "/login"
+
+<PageTitle>Вход</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraSmall" Class="mt-16">
+    <MudCard Elevation="4" Class="rounded-lg">
+        <MudCardContent Class="pa-6">
+            <div class="d-flex flex-column align-center mb-6">
+                <MudAvatar Color="Color.Primary" Size="Size.Large" Class="mb-3">
+                    <MudIcon Icon="@Icons.Material.Filled.Lock" />
+                </MudAvatar>
+                <MudText Typo="Typo.h5">Вход</MudText>
+                <MudText Typo="Typo.body2" Class="mud-text-secondary">HR Leave Management</MudText>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Message))
+            {
+                <MudAlert Severity="Severity.Error" Dense="true" Class="mb-4">@Message</MudAlert>
+            }
+
+            <EditForm Model="@Model" OnValidSubmit="HandleLogin">
+                <DataAnnotationsValidator />
+
+                <MudTextField @bind-Value="Model.Email" For="@(() => Model.Email)"
+                              Label="Email" Variant="Variant.Outlined" Class="mb-4"
+                              Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Email" />
+
+                <MudTextField @bind-Value="Model.Password" For="@(() => Model.Password)"
+                              Label="Пароль" Variant="Variant.Outlined" InputType="InputType.Password" Class="mb-6"
+                              Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Key" />
+
+                <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary"
+                           FullWidth="true" Size="Size.Large" Disabled="IsLoading">
+                    @if (IsLoading)
+                    {
+                        <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="mr-2" />
+                        <span>Входим...</span>
+                    }
+                    else
+                    {
+                        <span>Войти</span>
+                    }
+                </MudButton>
+            </EditForm>
+
+            <div class="d-flex justify-center align-center mt-5">
+                <MudText Typo="Typo.body2" Class="mud-text-secondary mr-1">Нет аккаунта?</MudText>
+                <MudLink Href="register/" Typo="Typo.body2">Регистрация</MudLink>
+            </div>
+        </MudCardContent>
+    </MudCard>
+</MudContainer>

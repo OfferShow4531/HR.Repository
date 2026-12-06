@@ -1,0 +1,70 @@
+@page "/register"
+
+<PageTitle>Регистрация</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Small" Class="mt-12">
+    <MudCard Elevation="4" Class="rounded-lg">
+        <MudCardContent Class="pa-6">
+            <div class="d-flex flex-column align-center mb-6">
+                <MudAvatar Color="Color.Secondary" Size="Size.Large" Class="mb-3">
+                    <MudIcon Icon="@Icons.Material.Filled.PersonAdd" />
+                </MudAvatar>
+                <MudText Typo="Typo.h5">Регистрация</MudText>
+                <MudText Typo="Typo.body2" Class="mud-text-secondary">Создайте учётную запись</MudText>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Message))
+            {
+                <MudAlert Severity="Severity.Error" Dense="true" Class="mb-4">@Message</MudAlert>
+            }
+
+            <EditForm Model="@Model" OnValidSubmit="HandleRegister">
+                <DataAnnotationsValidator />
+
+                <MudGrid Spacing="2">
+                    <MudItem xs="12" sm="6">
+                        <MudTextField @bind-Value="Model.FirstName" For="@(() => Model.FirstName)"
+                                      Label="Имя" Variant="Variant.Outlined" />
+                    </MudItem>
+                    <MudItem xs="12" sm="6">
+                        <MudTextField @bind-Value="Model.LastName" For="@(() => Model.LastName)"
+                                      Label="Фамилия" Variant="Variant.Outlined" />
+                    </MudItem>
+                    <MudItem xs="12">
+                        <MudTextField @bind-Value="Model.Email" For="@(() => Model.Email)"
+                                      Label="Email" Variant="Variant.Outlined"
+                                      Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Email" />
+                    </MudItem>
+                    <MudItem xs="12">
+                        <MudTextField @bind-Value="Model.UserName" For="@(() => Model.UserName)"
+                                      Label="Имя пользователя" Variant="Variant.Outlined"
+                                      Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Person" />
+                    </MudItem>
+                    <MudItem xs="12">
+                        <MudTextField @bind-Value="Model.Password" For="@(() => Model.Password)"
+                                      Label="Пароль" Variant="Variant.Outlined" InputType="InputType.Password"
+                                      Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Key" />
+                    </MudItem>
+                </MudGrid>
+
+                <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary"
+                           FullWidth="true" Size="Size.Large" Class="mt-6" Disabled="IsLoading">
+                    @if (IsLoading)
+                    {
+                        <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="mr-2" />
+                        <span>Создаём...</span>
+                    }
+                    else
+                    {
+                        <span>Зарегистрироваться</span>
+                    }
+                </MudButton>
+            </EditForm>
+
+            <div class="d-flex justify-center align-center mt-5">
+                <MudText Typo="Typo.body2" Class="mud-text-secondary mr-1">Уже есть аккаунт?</MudText>
+                <MudLink Href="login/" Typo="Typo.body2">Войти</MudLink>
+            </div>
+        </MudCardContent>
+    </MudCard>
+</MudContainer>

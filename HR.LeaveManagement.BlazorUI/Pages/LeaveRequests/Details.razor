@@ -1,0 +1,48 @@
+@page "/leaverequests/details/{id:int}"
+
+<PageTitle>Детали заявки</PageTitle>
+
+@{
+    var severity = Model.Approved == null ? Severity.Warning : (Model.Approved == true ? Severity.Success : Severity.Error);
+    var statusText = Model.Approved == null ? "Ожидает решения" : (Model.Approved == true ? "Одобрена" : "Отклонена");
+}
+
+<MudContainer MaxWidth="MaxWidth.Small">
+    <MudText Typo="Typo.h4" Class="mb-4">Детали заявки</MudText>
+
+    <MudAlert Severity="@severity" Variant="Variant.Filled" Class="mb-4">
+        <MudText Typo="Typo.subtitle1">@statusText</MudText>
+        <MudText Typo="Typo.body2">
+            @Model.Employee.FirstName @Model.Employee.LastName · подана @Model.DateRequested.ToString("yyyy-MM-dd")
+        </MudText>
+    </MudAlert>
+
+    <MudCard Elevation="2" Class="rounded-lg mb-4">
+        <MudCardContent>
+            <MudSimpleTable Dense="true" Hover="false" Bordered="false" Striped="true" Elevation="0">
+                <tbody>
+                    <tr><td style="width:40%"><strong>Дата начала</strong></td><td>@Model.StartDate?.ToString("yyyy-MM-dd")</td></tr>
+                    <tr><td><strong>Дата окончания</strong></td><td>@Model.EndDate?.ToString("yyyy-MM-dd")</td></tr>
+                    <tr><td><strong>Тип отпуска</strong></td><td>@Model.LeaveType.Name</td></tr>
+                    <tr><td><strong>Комментарий</strong></td><td>@Model.RequestComments</td></tr>
+                </tbody>
+            </MudSimpleTable>
+        </MudCardContent>
+    </MudCard>
+
+    <div class="d-flex align-center ga-3">
+        <BackToList Target="leaverequests/" Text="Назад к списку" />
+        @if (Model.Approved == null)
+        {
+            <MudSpacer />
+            <MudButton Variant="Variant.Filled" Color="Color.Success" StartIcon="@Icons.Material.Filled.Check"
+                       OnClick="@(() => ChangeApproval(true))">
+                Одобрить
+            </MudButton>
+            <MudButton Variant="Variant.Filled" Color="Color.Error" StartIcon="@Icons.Material.Filled.Close"
+                       OnClick="@(() => ChangeApproval(false))">
+                Отклонить
+            </MudButton>
+        }
+    </div>
+</MudContainer>

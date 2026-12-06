@@ -1,0 +1,19 @@
+@page "/leavetypes/create/"
+@attribute [Authorize(Roles = "Administrator")]
+
+<PageTitle>Новый тип отпуска</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Small">
+    <MudText Typo="Typo.h4" Class="mb-4">Новый тип отпуска</MudText>
+
+    @if (!string.IsNullOrEmpty(Message))
+    {
+        <MudAlert Severity="Severity.Error" Class="mb-4" Dense="true">@Message</MudAlert>
+    }
+
+    <MudCard Elevation="2" Class="rounded-lg">
+        <MudCardContent Class="pa-6">
+            <FormComponent ButtonText="Создать" LeaveType="leaveType" OnValidSubmit="@CreateLeaveType" />
+        </MudCardContent>
+    </MudCard>
+</MudContainer>

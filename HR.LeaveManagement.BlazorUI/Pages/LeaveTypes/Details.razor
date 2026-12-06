@@ -1,0 +1,13 @@
+@page "/leavetypes/details/{id:int}"
+
+<PageTitle>Детали типа отпуска</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Small">
+    <MudText Typo="Typo.h4" Class="mb-4">Детали типа отпуска</MudText>
+
+    <MudCard Elevation="2" Class="rounded-lg">
+        <MudCardContent Class="pa-6">
+            <FormComponent LeaveType="leaveType" Disabled="true" />
+        </MudCardContent>
+    </MudCard>
+</MudContainer>
