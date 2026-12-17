@@ -1,0 +1,32 @@
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SA_PASSWORD}
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql-data:/var/opt/mssql
+
+  api:
+    build:
+      context: .
+      dockerfile: HR.LeaveManagement.Api/Dockerfile
+    ports:
+      - "5000:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__HrDatabaseConnectionString: "Server=db,1433;Database=db_hr_leavemanagement;User Id=judgment;Password=${SA_PASSWORD};TrustServerCertificate=True"
+    depends_on:
+      - db
+
+  ui:
+    build:
+      context: .
+      dockerfile: HR.LeaveManagement.BlazorUI/Dockerfile
+    ports:
+      - "5001:80"
+
+volumes:
+  sql-data:

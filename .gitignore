@@ -84,6 +84,7 @@ TestResults/
 # Логи приложения (Serilog и пр.)
 logs/
 *.log
+HR.Leavemanagement.Api/logs/
 
 # ОС-специфичные файлы
 .DS_Store
@@ -102,3 +103,9 @@ secrets.json
 *.secrets.json
 .env
 .env.*
+!.env.example
+docker-compose.override.yml
+
+# Файлы данных SQL (если будете монтировать локальную папку вместо volume)
+*.mdf
+*.ldf
